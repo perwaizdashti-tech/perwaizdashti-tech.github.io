@@ -1,343 +1,576 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="xLUuJtBK_07bmhwGmQ5mjvBDTyamMNLE-9cOHUkbj0k" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashti Tech - Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashti Tech — Web design, app development, digital marketing guides, project case studies, and privacy policy." />
+  <title>Dashti Tech | Web Design, App Development & Digital Guides</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #ef4444;
+      --success: #16a34a;
+      --border: #e5e7eb;
+    }
 
-    <!-- Google AdSense Code -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2812112245317093"
-         crossorigin="anonymous"></script>
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --border: #334155;
+    }
 
-    <style>
-        /* Variables for Theme Switching */
-        :root {
-            --bg-color: #f4f4f4;
-            --text-color: #2c3e50;
-            --card-bg: #ffffff;
-            --subtext-color: #7f8c8d;
-            --nav-bg: #2c3e50;
-            --input-border: #ccc;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Dark Mode Colors */
-        body.dark-mode {
-            --bg-color: #121212;
-            --text-color: #ffffff;
-            --card-bg: #1e1e1e;
-            --subtext-color: #b0bec5;
-            --nav-bg: #1f2937;
-            --input-border: #444;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-            transition: background-color 0.3s, color 0.3s;
-        }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-        /* Navigation Bar */
-        .navbar {
-            background-color: var(--nav-bg);
-            padding: 15px 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+    header {
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
 
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: bold;
-            white-space: nowrap;
-        }
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-        .navbar a:hover {
-            color: #27ae60;
-        }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
 
-        /* Theme Toggle Button */
-        .theme-btn {
-            background-color: #34495e;
-            color: white;
-            border: 1px solid #ffffff55;
-            padding: 6px 12px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-            margin-left: 10px;
-            transition: 0.2s;
-        }
+    nav a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
 
-        .theme-btn:hover {
-            background-color: #27ae60;
-        }
+    nav a:hover {
+      color: #93c5fd;
+    }
 
-        /* Hero Content */
-        .content {
-            padding: 40px 20px;
-        }
+    .mode-btn {
+      background: #334155;
+      color: #ffffff;
+      border: 1px solid #475569;
+      padding: 7px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
 
-        h1 {
-            color: var(--text-color);
-        }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 50px;
+    }
 
-        p.hero-subtitle {
-            color: #27ae60;
-            font-size: 20px;
-        }
+    .hero {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 22px;
+      margin-bottom: 32px;
+    }
 
-        /* Call To Action Button */
-        .my-button {
-            background-color: #e74c3c;
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            transition: all 0.1s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-        }
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
 
-        .my-button:hover {
-            background-color: #c0392b;
-        }
+    .hero .subtitle {
+      color: var(--success);
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
 
-        .my-button:active {
-            transform: scale(0.95);
-        }
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
 
-        /* Shared Card Grid Layout */
-        .grid-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 20px;
-            padding: 0 20px;
-        }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
 
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-            padding: 20px;
-            width: 250px;
-            text-align: center;
-            transition: transform 0.2s, background-color 0.3s;
-        }
+    section {
+      margin-bottom: 36px;
+    }
 
-        .card:hover {
-            transform: translateY(-5px);
-        }
+    h2 {
+      text-align: center;
+      font-size: 1.55rem;
+      margin-bottom: 18px;
+    }
 
-        .card h3 {
-            color: var(--text-color);
-            margin-bottom: 10px;
-        }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
 
-        .card p {
-            color: var(--subtext-color);
-            font-size: 14px;
-        }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
 
-        /* Project Specific Buttons */
-        .project-btn {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 8px 16px;
-            background-color: #2980b9;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-size: 13px;
-            font-weight: bold;
-        }
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
 
-        .project-btn:hover {
-            background-color: #3498db;
-        }
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
 
-        /* Contact Form */
-        .contact-section {
-            background-color: var(--card-bg);
-            max-width: 400px;
-            margin: 40px auto;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-            transition: background-color 0.3s;
-        }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
 
-        .form-group {
-            margin-bottom: 15px;
-            text-align: left;
-        }
+    .btn:hover {
+      background: var(--primary-hover);
+    }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            color: var(--text-color);
-            font-weight: bold;
-        }
+    .article-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
 
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--input-border);
-            background-color: var(--card-bg);
-            color: var(--text-color);
-            border-radius: 5px;
-            box-sizing: border-box;
-            font-size: 14px;
-        }
+    .article-box h3 {
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
 
-        .submit-btn {
-            background-color: #27ae60;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 5px;
-            font-size: 16px;
-            width: 100%;
-            cursor: pointer;
-        }
+    .article-box p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
 
-        .submit-btn:active {
-            transform: scale(0.98);
-        }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
 
-        /* Footer */
-        footer {
-            background-color: var(--nav-bg);
-            color: white;
-            padding: 20px 0;
-            margin-top: 40px;
-            font-size: 14px;
-        }
-    </style>
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-box h3 {
+      margin-bottom: 12px;
+    }
+
+    .modal-box p,
+    .modal-box ul {
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding-left: 18px;
+    }
+
+    .close-btn {
+      background: #374151;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    form.contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--success);
+      color: #ffffff;
+      border: none;
+      padding: 11px;
+      border-radius: 7px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #formStatus {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--success);
+      text-align: center;
+    }
+
+    footer {
+      background: #1e293b;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #93c5fd;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+  </style>
 </head>
 <body>
-
-    <!-- Navigation Bar -->
-    <div class="navbar">
+  <header>
+    <div class="nav-wrap">
+      <nav aria-label="Primary Navigation">
         <a href="#home">Home</a>
         <a href="#services">Services</a>
+        <a href="#guides">Guides</a>
         <a href="#projects">Projects</a>
+        <a href="#privacy-policy">Privacy Policy</a>
         <a href="#contact">Contact</a>
-        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+      </nav>
+      <button type="button" class="mode-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
     </div>
+  </header>
 
-    <!-- Hero Section -->
-    <div class="content" id="home">
-        <h1>Welcome to My New Website!</h1>
-        <p class="hero-subtitle">I have created this website using HTML, CSS, and JavaScript.</p>
+  <main class="container">
+    <section id="home" class="hero">
+      <h1>Welcome to Dashti Tech</h1>
+      <p class="subtitle">Practical Web Design, App Development &amp; Digital Guides</p>
+      <p>
+        Dashti Tech shares structured web development practices, mobile app architecture notes,
+        and practical digital growth guides built with clean HTML, CSS, and JavaScript. Explore our
+        core services, detailed technical guides, and project case studies below.
+      </p>
+      <a href="#guides" class="cta-btn">Explore Guides</a>
+    </section>
 
-        <button class="my-button">👉 <span>Click Here</span></button>
+    <section id="services">
+      <h2>Our Services</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>💻 Web Design</h3>
+          <p>
+            We build structured, responsive, and accessible websites focused on fast load times,
+            clear navigation hierarchy, semantic HTML structure, and readable typography across mobile
+            and desktop screens.
+          </p>
+        </div>
+        <div class="card">
+          <h3>📱 App Development</h3>
+          <p>
+            We plan and build clean, maintainable application interfaces with clear state handling,
+            predictable user flows, offline-friendly layouts, and performance-conscious asset
+            structure.
+          </p>
+        </div>
+        <div class="card">
+          <h3>🚀 Digital Marketing</h3>
+          <p>
+            We help creators and small businesses improve organic discoverability through on-page
+            clarity, search-friendly headings, helpful original content, and measurable conversion
+            paths.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guides">
+      <h2>Detailed Technical Guides</h2>
+
+      <article class="article-box">
+        <h3>Building Fast &amp; Accessible Static Websites</h3>
+        <p>
+          A fast static website starts with clean markup and purposeful layout choices. Instead of
+          overloading pages with heavy scripts or decorative clutter, organize content around clear
+          headings, readable line spacing, and contrast that works comfortably in both daylight and
+          low-light environments.
+        </p>
+        <p>
+          Every navigation item and interactive control should lead to real, complete information.
+          Broken or empty links frustrate visitors and signal incomplete site quality, whereas well
+          structured sections and clear internal links help users move naturally through a topic.
+        </p>
+      </article>
+
+      <article class="article-box">
+        <h3>Structuring Helpful Content &amp; Project Case Studies</h3>
+        <p>
+          Visitors looking for technical insights or portfolio examples benefit most from seeing how a
+          solution is structured rather than reading a one-line summary. Documenting the problem,
+          the layout or component approach, and the key usability trade-offs makes a project page
+          genuinely useful.
+        </p>
+        <p>
+          Pairing original explanations with transparent site policies—such as a clear Privacy
+          Policy and an easy way to reach the site owner—builds trust with readers and aligns the
+          site with standard web publishing expectations.
+        </p>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2>Our Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>🛒 E-Commerce Store</h3>
+          <p>
+            A structured storefront layout featuring categorized product grids, clear pricing
+            hierarchy, mobile-first spacing, and streamlined product detail views.
+          </p>
+          <button type="button" class="btn" onclick="openProject('ecommerce')">View Project</button>
+        </div>
+
+        <div class="card">
+          <h3>📊 Dashboard UI</h3>
+          <p>
+            An analytical interface concept designed for metric summaries, status cards, filter
+            controls, and scannable data tables across screen sizes.
+          </p>
+          <button type="button" class="btn" onclick="openProject('dashboard')">View Project</button>
+        </div>
+
+        <div class="card">
+          <h3>📝 Task Manager</h3>
+          <p>
+            A lightweight workflow organizer focused on daily priorities, task completion states, and
+            distraction-free planning for individuals and small teams.
+          </p>
+          <button type="button" class="btn" onclick="openProject('tasks')">View Project</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy-policy">
+      <h2>Privacy Policy</h2>
+      <article class="article-box">
+        <h3>Information We Collect &amp; How We Use It</h3>
+        <p>
+          This website is operated by Dashti Tech. When you browse pages, standard technical
+          information such as browser type, device screen size, referring URL, and approximate
+          region may be processed automatically by your browser and hosting/advertising services.
+        </p>
+        <h3>Cookies &amp; Advertising</h3>
+        <p>
+          Third-party vendors, including Google, may use cookies or similar technologies to serve ads
+          based on a user's prior visits to this website or other websites. Google's use of
+          advertising cookies enables it and its partners to serve ads to users based on their visit
+          to this site and/or other sites on the Internet. Users may opt out of personalized
+          advertising by visiting Google Ads Settings.
+        </p>
+        <h3>Contact &amp; Policy Updates</h3>
+        <p>
+          This privacy policy may be updated periodically as the site evolves. If you have questions
+          about this policy or the website, please use the Contact section below.
+        </p>
+      </article>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message</button>
+        <p id="formStatus"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Project Details</h3>
+      <p id="modalSummary"></p>
+      <ul id="modalPoints"></ul>
+      <button type="button" class="close-btn" onclick="closeProject()">Close</button>
     </div>
+  </div>
 
-    <!-- Services Section -->
-    <h2 id="services" style="color: var(--text-color);">Our Services</h2>
-    <div class="grid-container">
-        <div class="card">
-            <h3>💻 Web Design</h3>
-            <p>We build modern and responsive websites for your business.</p>
-        </div>
-        <div class="card">
-            <h3>📱 App Development</h3>
-            <p>We create awesome Android and iOS mobile applications.</p>
-        </div>
-        <div class="card">
-            <h3>🚀 Digital Marketing</h3>
-            <p>We help you scale your business and grow online presence.</p>
-        </div>
-    </div>
+  <footer>
+    <p>© 2026 All Rights Reserved. | Dashti Tech</p>
+    <p>
+      <a href="#home">Home</a> |
+      <a href="#guides">Guides</a> |
+      <a href="#privacy-policy">Privacy Policy</a> |
+      <a href="#contact">Contact</a>
+    </p>
+  </footer>
 
-    <!-- Our Projects Section -->
-    <h2 id="projects" style="color: var(--text-color); margin-top: 50px;">Our Projects</h2>
-    <div class="grid-container">
-        <div class="card">
-            <h3>🛒 E-Commerce Store</h3>
-            <p>A fully functional online shopping store interface built with modern tech.</p>
-            <a href="#" class="project-btn">View Project</a>
-        </div>
-        <div class="card">
-            <h3>📊 Dashboard UI</h3>
-            <p>An interactive analytics dashboard for business data visualization.</p>
-            <a href="#" class="project-btn">View Project</a>
-        </div>
-        <div class="card">
-            <h3>📝 Task Manager</h3>
-            <p>A sleek web application to organize daily workflow and tasks.</p>
-            <a href="#" class="project-btn">View Project</a>
-        </div>
-    </div>
+  <script>
+    const projectData = {
+      ecommerce: {
+        title: "E-Commerce Store — Case Study Overview",
+        summary:
+          "Designed to present product catalogs clearly with scannable cards, predictable action buttons, and responsive grid alignment.",
+        points: [
+          "Responsive multi-column card layout adapting from mobile to wide screens",
+          "Clear separation between product titles, descriptions, and action triggers",
+          "Focused on fast rendering without unnecessary external bloat"
+        ]
+      },
+      dashboard: {
+        title: "Dashboard UI — Case Study Overview",
+        summary:
+          "Built to organize key operational metrics and status indicators into a clean, easy-to-scan layout.",
+        points: [
+          "High-contrast summary blocks for quick metric inspection",
+          "Consistent spacing and card hierarchy to reduce visual fatigue",
+          "Supports light and dark viewing modes seamlessly"
+        ]
+      },
+      tasks: {
+        title: "Task Manager — Case Study Overview",
+        summary:
+          "Structured around helping users track daily tasks and priorities with minimal friction.",
+        points: [
+          "Clean task grouping and clear action hierarchy",
+          "Lightweight front-end structure suitable for static hosting",
+          "Designed for clarity on both phones and desktop browsers"
+        ]
+      }
+    };
 
-    <!-- Contact Form Section -->
-    <div class="contact-section" id="contact">
-        <h2 style="color: var(--text-color); margin-top: 0;">Contact Us</h2>
-        <form id="contactForm">
-            <div class="form-group">
-                <label>Name:</label>
-                <input type="text" id="userName" placeholder="Enter your name">
-            </div>
-            <div class="form-group">
-                <label>Email:</label>
-                <input type="email" placeholder="Enter your email">
-            </div>
-            <div class="form-group">
-                <label>Message:</label>
-                <textarea rows="4" placeholder="Write your message here..."></textarea>
-            </div>
-            <button type="button" class="submit-btn" onclick="sendMessage()">Send Message</button>
-        </form>
-    </div>
+    function openProject(key) {
+      const item = projectData[key];
+      if (!item) return;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalSummary").textContent = item.summary;
+      const list = document.getElementById("modalPoints");
+      list.innerHTML = "";
+      item.points.forEach((pt) => {
+        const li = document.createElement("li");
+        li.textContent = pt;
+        list.appendChild(li);
+      });
+      document.getElementById("projectModal").classList.add("open");
+    }
 
-    <!-- Footer -->
-    <footer>
-        <p style="color: white; font-size: 14px; margin: 0;">© 2026 All Rights Reserved. | Dashti Tech</p>
-    </footer>
+    function closeProject() {
+      document.getElementById("projectModal").classList.remove("open");
+    }
 
-    <!-- JavaScript Logic -->
-    <script>
-        // Form Validation Function
-        function sendMessage() {
-            var name = document.getElementById("userName").value;
-            
-            if(name === "") {
-                alert("Please enter your name!");
-            } else {
-                alert("Thank you, " + name + "! Your message has been sent successfully.");
-            }
-        }
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const btn = document.getElementById("themeToggle");
+      btn.textContent = document.body.classList.contains("dark") ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
 
-        // Dark / Light Theme Toggle Function
-        function toggleTheme() {
-            var body = document.body;
-            var btn = document.getElementById("themeToggle");
-
-            body.classList.toggle("dark-mode");
-
-            if (body.classList.contains("dark-mode")) {
-                btn.innerHTML = "☀️ Light Mode";
-            } else {
-                btn.innerHTML = "🌙 Dark Mode";
-            }
-        }
-    </script>
-
+    function handleContact(event) {
+      event.preventDefault();
+      document.getElementById("formStatus").textContent =
+        "Thank you! Your message details have been noted.";
+      event.target.reset();
+    }
+  </script>
 </body>
 </html>
