@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Dashti Tech — Web design, app development, digital marketing guides, project case studies, and privacy policy." />
-  <title>Dashti Tech | Web Design, App Development & Digital Guides</title>
+  <meta name="google-adsense-account" content="ca-pub-2812112245317093" />
+  <meta name="description" content="Dashti Tech | Web Design, App Development & Digital Guides built with clean HTML, CSS, and modern web practices." />
+  <title>Dashti Tech | Web Design, App Development &amp; Digital Guides</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -18,16 +19,6 @@
       --border: #e5e7eb;
     }
 
-    body.dark {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --text: #f1f5f9;
-      --muted: #cbd5e1;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --border: #334155;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -39,17 +30,16 @@
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      line-height: 1.65;
     }
 
     header {
-      background-color: #1e293b;
+      background-color: #111827;
       color: #ffffff;
-      padding: 16px 20px;
+      padding: 1rem 1.25rem;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -57,520 +47,338 @@
     }
 
     .nav-wrap {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
     }
 
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
+      gap: 0.5rem 1rem;
     }
 
     nav a {
-      color: #f8fafc;
+      color: #e5e7eb;
       text-decoration: none;
-      font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 500;
     }
 
     nav a:hover {
       color: #93c5fd;
     }
 
-    .mode-btn {
-      background: #334155;
-      color: #ffffff;
-      border: 1px solid #475569;
-      padding: 7px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 0.85rem;
+    main {
+      max-width: 1040px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.5rem;
     }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 28px 18px 50px;
+    section, article.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
     .hero {
       text-align: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px 22px;
-      margin-bottom: 32px;
+      padding: 2rem 1.5rem;
     }
 
     .hero h1 {
-      font-size: 2rem;
-      margin-bottom: 12px;
+      font-size: 1.9rem;
+      margin-bottom: 0.5rem;
+      color: #111827;
     }
 
-    .hero .subtitle {
+    .hero .tagline {
       color: var(--success);
-      font-weight: bold;
-      margin-bottom: 14px;
+      font-weight: 600;
+      margin-bottom: 1rem;
     }
 
     .hero p {
       color: var(--muted);
       max-width: 720px;
-      margin: 0 auto 20px;
-    }
-
-    .cta-btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 11px 22px;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    section {
-      margin-bottom: 36px;
-    }
-
-    h2 {
-      text-align: center;
-      font-size: 1.55rem;
-      margin-bottom: 18px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    }
-
-    .card h3 {
-      margin-bottom: 10px;
-      font-size: 1.15rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 12px;
+      margin: 0 auto 1.25rem;
     }
 
     .btn {
       display: inline-block;
-      background: var(--primary);
+      background-color: var(--accent);
       color: #ffffff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: bold;
       text-decoration: none;
+      font-weight: 600;
+      padding: 0.65rem 1.35rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
     }
 
     .btn:hover {
-      background: var(--primary-hover);
+      opacity: 0.92;
     }
 
-    .article-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 18px;
+    .btn-blue {
+      background-color: var(--primary);
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
     }
 
-    .article-box h3 {
-      margin-bottom: 10px;
+    .btn-blue:hover {
+      background-color: var(--primary-hover);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #111827;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 0.45rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
       color: var(--primary);
     }
 
-    .article-box p {
-      color: var(--muted);
-      margin-bottom: 12px;
+    .grid {
+      display: grid;
+      gap: 1rem;
     }
 
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      color: var(--text);
+    .item-box {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      max-width: 560px;
-      width: 100%;
-      padding: 24px;
-      position: relative;
+      border-radius: 10px;
+      padding: 1rem;
+      background: #fafafa;
     }
 
-    .modal-box h3 {
-      margin-bottom: 12px;
-    }
-
-    .modal-box p,
-    .modal-box ul {
+    .item-box p {
       color: var(--muted);
-      margin-bottom: 14px;
-      padding-left: 18px;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
     }
 
-    .close-btn {
-      background: #374151;
-      color: #ffffff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    form.contact-form {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      max-width: 600px;
-      margin: 0 auto;
+    .item-box p:last-child {
+      margin-bottom: 0;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 1rem;
     }
 
     label {
       display: block;
-      margin-bottom: 6px;
-      font-weight: bold;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
       font-size: 0.92rem;
     }
 
-    input,
-    textarea {
+    input, textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 7px;
+      padding: 0.65rem 0.75rem;
       border: 1px solid #cbd5e1;
-      background: var(--bg);
-      color: var(--text);
+      border-radius: 8px;
       font-family: inherit;
+      font-size: 0.95rem;
+      background: #ffffff;
     }
 
-    .submit-btn {
-      width: 100%;
-      background: var(--success);
-      color: #ffffff;
-      border: none;
-      padding: 11px;
-      border-radius: 7px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
+    textarea {
+      min-height: 110px;
+      resize: vertical;
     }
 
-    #formStatus {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      color: var(--success);
-      text-align: center;
+    .btn-green {
+      background-color: var(--success);
     }
 
     footer {
-      background: #1e293b;
-      color: #e2e8f0;
+      background-color: #111827;
+      color: #d1d5db;
       text-align: center;
-      padding: 22px 16px;
+      padding: 1.5rem 1rem;
+      margin-top: 2rem;
       font-size: 0.9rem;
     }
 
-    footer a {
+    .footer-links {
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
       color: #93c5fd;
       text-decoration: none;
-      margin: 0 8px;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-wrap">
+      <a class="brand" href="#home">Dashti Tech</a>
       <nav aria-label="Primary Navigation">
         <a href="#home">Home</a>
         <a href="#services">Services</a>
         <a href="#guides">Guides</a>
         <a href="#projects">Projects</a>
-        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#privacy">Privacy Policy</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button type="button" class="mode-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section id="home" class="hero">
       <h1>Welcome to Dashti Tech</h1>
-      <p class="subtitle">Practical Web Design, App Development &amp; Digital Guides</p>
+      <div class="tagline">Trusted Web Design, App Development &amp; Digital Guides</div>
       <p>
-        Dashti Tech shares structured web development practices, mobile app architecture notes,
-        and practical digital growth guides built with clean HTML, CSS, and JavaScript. Explore our
-        core services, detailed technical guides, and project case studies below.
+        Dashti Tech shares practical web development insights, mobile app architecture notes,
+        and clear digital growth guides built with clean HTML, CSS, and accessible user-focused layouts.
       </p>
-      <a href="#guides" class="cta-btn">Explore Guides</a>
+      <a class="btn" href="#guides">Explore Guides</a>
     </section>
 
     <section id="services">
       <h2>Our Services</h2>
       <div class="grid">
-        <div class="card">
-          <h3>💻 Web Design</h3>
-          <p>
-            We build structured, responsive, and accessible websites focused on fast load times,
-            clear navigation hierarchy, semantic HTML structure, and readable typography across mobile
-            and desktop screens.
-          </p>
+        <div class="item-box">
+          <h3>Web Design</h3>
+          <p>We craft clean, responsive, and accessible websites focused on fast load times, clear structure, and reliable user experience across devices.</p>
         </div>
-        <div class="card">
-          <h3>📱 App Development</h3>
-          <p>
-            We plan and build clean, maintainable application interfaces with clear state handling,
-            predictable user flows, offline-friendly layouts, and performance-conscious asset
-            structure.
-          </p>
+        <div class="item-box">
+          <h3>App Development</h3>
+          <p>We plan and build reliable mobile and web applications with intuitive navigation, maintainable code, and practical performance standards.</p>
         </div>
-        <div class="card">
-          <h3>🚀 Digital Marketing</h3>
-          <p>
-            We help creators and small businesses improve organic discoverability through on-page
-            clarity, search-friendly headings, helpful original content, and measurable conversion
-            paths.
-          </p>
+        <div class="item-box">
+          <h3>Digital Marketing</h3>
+          <p>We help creators and small businesses improve organic visibility through search-friendly headings, helpful content, and consistent publishing habits.</p>
         </div>
       </div>
     </section>
 
     <section id="guides">
       <h2>Detailed Technical Guides</h2>
-
-      <article class="article-box">
-        <h3>Building Fast &amp; Accessible Static Websites</h3>
-        <p>
-          A fast static website starts with clean markup and purposeful layout choices. Instead of
-          overloading pages with heavy scripts or decorative clutter, organize content around clear
-          headings, readable line spacing, and contrast that works comfortably in both daylight and
-          low-light environments.
-        </p>
-        <p>
-          Every navigation item and interactive control should lead to real, complete information.
-          Broken or empty links frustrate visitors and signal incomplete site quality, whereas well
-          structured sections and clear internal links help users move naturally through a topic.
-        </p>
-      </article>
-
-      <article class="article-box">
-        <h3>Structuring Helpful Content &amp; Project Case Studies</h3>
-        <p>
-          Visitors looking for technical insights or portfolio examples benefit most from seeing how a
-          solution is structured rather than reading a one-line summary. Documenting the problem,
-          the layout or component approach, and the key usability trade-offs makes a project page
-          genuinely useful.
-        </p>
-        <p>
-          Pairing original explanations with transparent site policies—such as a clear Privacy
-          Policy and an easy way to reach the site owner—builds trust with readers and aligns the
-          site with standard web publishing expectations.
-        </p>
-      </article>
+      <div class="grid">
+        <article class="item-box">
+          <h3>Building Fast &amp; Accessible Static Websites</h3>
+          <p>
+            A fast static website starts with clean markup and properly sized media instead of bloated scripts or heavy images.
+            Semantic elements help search engines and assistive technologies understand page structure clearly.
+          </p>
+          <p>
+            Keep CSS organized, avoid unnecessary layout shifts, and test pages across mobile and desktop screens so visitors get a smooth experience every time.
+          </p>
+        </article>
+        <article class="item-box">
+          <h3>Structuring Helpful Content &amp; Project Case Studies</h3>
+          <p>
+            Readers looking for technical tutorials or project breakdowns benefit from clear headings, step-by-step explanations, and honest takeaways about what worked and what required iteration.
+          </p>
+          <p>
+            Pairing original explanations with transparent context builds trust with visitors and keeps your site organized as you add new pages and guides.
+          </p>
+        </article>
+      </div>
     </section>
 
     <section id="projects">
       <h2>Our Projects</h2>
       <div class="grid">
-        <div class="card">
-          <h3>🛒 E-Commerce Store</h3>
-          <p>
-            A structured storefront layout featuring categorized product grids, clear pricing
-            hierarchy, mobile-first spacing, and streamlined product detail views.
-          </p>
-          <button type="button" class="btn" onclick="openProject('ecommerce')">View Project</button>
+        <div class="item-box">
+          <h3>E-Commerce Store</h3>
+          <p>A clean storefront concept covering product grids, clear pricing details, and straightforward checkout layout planning.</p>
+          <a class="btn btn-blue" href="#contact">View Project</a>
         </div>
-
-        <div class="card">
-          <h3>📊 Dashboard UI</h3>
-          <p>
-            An analytical interface concept designed for metric summaries, status cards, filter
-            controls, and scannable data tables across screen sizes.
-          </p>
-          <button type="button" class="btn" onclick="openProject('dashboard')">View Project</button>
+        <div class="item-box">
+          <h3>TaskFlow UI</h3>
+          <p>A task management interface designed for daily planning, priority tracking, and distraction-free workflow organization.</p>
+          <a class="btn btn-blue" href="#contact">View Project</a>
         </div>
-
-        <div class="card">
-          <h3>📝 Task Manager</h3>
-          <p>
-            A lightweight workflow organizer focused on daily priorities, task completion states, and
-            distraction-free planning for individuals and small teams.
-          </p>
-          <button type="button" class="btn" onclick="openProject('tasks')">View Project</button>
+        <div class="item-box">
+          <h3>Tech Journal</h3>
+          <p>A structured article layout built for readable technical notes, tutorials, and resource collections.</p>
+          <a class="btn btn-blue" href="#contact">View Project</a>
         </div>
       </div>
     </section>
 
-    <section id="privacy-policy">
+    <section id="privacy">
       <h2>Privacy Policy</h2>
-      <article class="article-box">
-        <h3>Information We Collect &amp; How We Use It</h3>
-        <p>
-          This website is operated by Dashti Tech. When you browse pages, standard technical
-          information such as browser type, device screen size, referring URL, and approximate
-          region may be processed automatically by your browser and hosting/advertising services.
-        </p>
-        <h3>Cookies &amp; Advertising</h3>
-        <p>
-          Third-party vendors, including Google, may use cookies or similar technologies to serve ads
-          based on a user's prior visits to this website or other websites. Google's use of
-          advertising cookies enables it and its partners to serve ads to users based on their visit
-          to this site and/or other sites on the Internet. Users may opt out of personalized
-          advertising by visiting Google Ads Settings.
-        </p>
-        <h3>Contact &amp; Policy Updates</h3>
-        <p>
-          This privacy policy may be updated periodically as the site evolves. If you have questions
-          about this policy or the website, please use the Contact section below.
-        </p>
-      </article>
+      <div class="grid">
+        <div class="item-box">
+          <h3>Information We Collect &amp; How We Use It</h3>
+          <p>
+            This website is operated by Dashti Tech. When you browse pages, standard technical details such as browser type,
+            device screen size, referral source, and approximate region may be processed automatically for security and basic site performance.
+          </p>
+        </div>
+        <div class="item-box">
+          <h3>Cookies &amp; Advertising</h3>
+          <p>
+            Third-party vendors, including Google, may use cookies or similar technologies to serve ads based on a user's prior visits to this website or other websites.
+            Google's use of advertising cookies enables it and its partners to serve ads based on visits to your sites and/or other sites on the Internet.
+            Users may opt out of personalized advertising by visiting Google Ad Settings.
+          </p>
+        </div>
+        <div class="item-box">
+          <h3>Consent &amp; Policy Updates</h3>
+          <p>
+            This privacy policy may be updated periodically as the site evolves. If you have questions about how this website operates, please use the contact form below.
+          </p>
+        </div>
+      </div>
     </section>
 
     <section id="contact">
       <h2>Contact Us</h2>
-      <form class="contact-form" onsubmit="handleContact(event)">
+      <form action="#" method="post">
         <div class="form-group">
           <label for="name">Name</label>
-          <input id="name" type="text" placeholder="Enter your name" required />
+          <input id="name" name="name" type="text" placeholder="Your name" required />
         </div>
         <div class="form-group">
           <label for="email">Email</label>
-          <input id="email" type="email" placeholder="Enter your email" required />
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
         </div>
         <div class="form-group">
           <label for="message">Message</label>
-          <textarea id="message" rows="4" placeholder="Write your message here..." required></textarea>
+          <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
         </div>
-        <button type="submit" class="submit-btn">Send Message</button>
-        <p id="formStatus"></p>
+        <button class="btn btn-green" type="submit">Send Message</button>
       </form>
     </section>
   </main>
 
-  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <h3 id="modalTitle">Project Details</h3>
-      <p id="modalSummary"></p>
-      <ul id="modalPoints"></ul>
-      <button type="button" class="close-btn" onclick="closeProject()">Close</button>
-    </div>
-  </div>
-
   <footer>
-    <p>© 2026 All Rights Reserved. | Dashti Tech</p>
-    <p>
-      <a href="#home">Home</a> |
-      <a href="#guides">Guides</a> |
-      <a href="#privacy-policy">Privacy Policy</a> |
+    <p>&copy; 2026 All Rights Reserved. Dashti Tech</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#guides">Guides</a>
+      <a href="#privacy">Privacy Policy</a>
       <a href="#contact">Contact</a>
-    </p>
+    </div>
   </footer>
-
-  <script>
-    const projectData = {
-      ecommerce: {
-        title: "E-Commerce Store — Case Study Overview",
-        summary:
-          "Designed to present product catalogs clearly with scannable cards, predictable action buttons, and responsive grid alignment.",
-        points: [
-          "Responsive multi-column card layout adapting from mobile to wide screens",
-          "Clear separation between product titles, descriptions, and action triggers",
-          "Focused on fast rendering without unnecessary external bloat"
-        ]
-      },
-      dashboard: {
-        title: "Dashboard UI — Case Study Overview",
-        summary:
-          "Built to organize key operational metrics and status indicators into a clean, easy-to-scan layout.",
-        points: [
-          "High-contrast summary blocks for quick metric inspection",
-          "Consistent spacing and card hierarchy to reduce visual fatigue",
-          "Supports light and dark viewing modes seamlessly"
-        ]
-      },
-      tasks: {
-        title: "Task Manager — Case Study Overview",
-        summary:
-          "Structured around helping users track daily tasks and priorities with minimal friction.",
-        points: [
-          "Clean task grouping and clear action hierarchy",
-          "Lightweight front-end structure suitable for static hosting",
-          "Designed for clarity on both phones and desktop browsers"
-        ]
-      }
-    };
-
-    function openProject(key) {
-      const item = projectData[key];
-      if (!item) return;
-      document.getElementById("modalTitle").textContent = item.title;
-      document.getElementById("modalSummary").textContent = item.summary;
-      const list = document.getElementById("modalPoints");
-      list.innerHTML = "";
-      item.points.forEach((pt) => {
-        const li = document.createElement("li");
-        li.textContent = pt;
-        list.appendChild(li);
-      });
-      document.getElementById("projectModal").classList.add("open");
-    }
-
-    function closeProject() {
-      document.getElementById("projectModal").classList.remove("open");
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle("dark");
-      const btn = document.getElementById("themeToggle");
-      btn.textContent = document.body.classList.contains("dark") ? "☀️ Light Mode" : "🌙 Dark Mode";
-    }
-
-    function handleContact(event) {
-      event.preventDefault();
-      document.getElementById("formStatus").textContent =
-        "Thank you! Your message details have been noted.";
-      event.target.reset();
-    }
-  </script>
 </body>
 </html>
